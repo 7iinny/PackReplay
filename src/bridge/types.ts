@@ -34,6 +34,8 @@ export interface Study {
   objective: 'cost' | 'carbon' | 'blended'
   carbonPrice: number
   packReplay?: ReplayContext
+  /** Optional hourly AC import limits on the planned dispatch. */
+  importCaps?: number[]
 }
 
 /** minSoc/maxSoc describe physical groups. study.scenario.battery is the actual dispatch window. */

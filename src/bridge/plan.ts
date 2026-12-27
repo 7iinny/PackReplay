@@ -75,6 +75,11 @@ function readJob(raw: unknown): Job {
 export function parseStudy(raw: unknown): Study {
   const source = record(raw)
   const scenario = record(source.scenario)
+  if (
+    'importCaps' in scenario ||
+    ('version' in source && source.version !== ('importCaps' in source ? 2 : 1))
+  )
+    throw Error('WattShift 输入版本与净购电上限不符。')
   const battery = readBattery(scenario.battery)
   const hours = array(scenario.hours, 24, '逐时输入').map((item) => {
     const row = record(item)
@@ -102,6 +107,10 @@ export function parseStudy(raw: unknown): Study {
     carbonPrice: number(source.carbonPrice, 0, 1_000_000, '碳价'),
   }
   if (source.packReplay !== undefined) study.packReplay = parseContext(source.packReplay, battery)
+  if ('importCaps' in source)
+    study.importCaps = array(source.importCaps, 24, '净购电上限').map((v) =>
+      number(v, 0, 1e9, '净购电上限'),
+    )
   return study
 }
 
@@ -145,6 +154,8 @@ function readPlan(study: Study, rawStarts: unknown, rows: unknown, rawCost: unkn
     if (energy < reserve - 1e-8 || energy > b.capacity * b.maxSoc + 1e-8)
       throw Error(label + '超出原调度 SOC 区间。')
     const grid = demand - discharge + Math.max(0, charge - Math.max(0, pv - load))
+    if (study.importCaps && grid > study.importCaps[hour] + 1e-8)
+      throw Error(label + '的联合计划超过净购电上限。')
     const cost = grid * price + discharge * b.wear
     bill += grid * price
     out += discharge
@@ -189,14 +200,29 @@ export function parseResult(raw: unknown): Dispatch {
     }
   }
   const result = record(raw)
-  if (result.version !== 1 || !result.study || !result.solution)
+  if (!result.study || !result.solution)
     throw Error('请在 WattShift 的“导出实验”中选择“完整计算结果” WattShift-result.json。')
   const study = parseStudy(result.study)
+  if ('importCaps' in result || result.version !== (study.importCaps ? 2 : 1))
+    throw Error('WattShift 结果版本不匹配。含净购电上限时需要 v2 完整结果。')
   const joint = record(record(record(result.solution).plans).joint)
+  if (
+    (study.importCaps && joint.importCapsApplied !== true) ||
+    (!study.importCaps && joint.importCapsApplied !== undefined)
+  )
+    throw Error('联合计划的净购电限额标记与输入不一致，请重新导出。')
   const simulation = record(joint.simulation)
   if (simulation.strategy !== undefined && simulation.strategy !== 'optimal')
     throw Error('需要联合优化的电池调度。')
   const plan = readPlan(study, joint.starts, simulation.rows, joint.cost)
+  if (joint.jobLoad !== undefined)
+    array(joint.jobLoad, 24, '任务负荷').forEach((load, h) => {
+      const expected = study.jobs.reduce(
+        (sum, j, i) => sum + (h >= plan.starts[i] && h < plan.starts[i] + j.duration ? j.power : 0),
+        0,
+      )
+      agrees(load, expected, '任务负荷')
+    })
   if (simulation.summary !== undefined)
     agrees(record(simulation.summary).cost, plan.cost, '成本汇总')
   return plan
@@ -205,6 +231,7 @@ export function parseResult(raw: unknown): Dispatch {
 /** Revalidate a compact PackReplay archive, never trust duplicate or precomputed limits. */
 export function parseDispatch(raw: unknown): Dispatch {
   const saved = record(raw)
+  if ('importCaps' in saved) throw Error('净购电上限必须保存在计划的 study 中。')
   const plan = readPlan(parseStudy(saved.study), saved.starts, saved.hours, saved.cost)
   if (saved.minSoc !== plan.minSoc || saved.maxSoc !== plan.maxSoc)
     throw Error('存档的单组 SOC 边界与调度记录不一致。')
@@ -225,6 +252,11 @@ export function parseDispatch(raw: unknown): Dispatch {
   return plan
 }
 
+/** Older readers reject capped standalone studies rather than dropping limits. */
+export function studyFile(study: Study) {
+  return study.importCaps ? { ...study, version: 2 as const } : study
+}
+
 /** Intentional change of pack. A new WattShift solve is required before these hours can be used. */
 export function resizeStudy(plan: Dispatch, pack: Pack): Study {
   const { study, minSoc, maxSoc } = parseDispatch(plan)
@@ -232,7 +264,7 @@ export function resizeStudy(plan: Dispatch, pack: Pack): Study {
   if (capacity > 10_000) throw Error('WattShift 的储能容量上限为 10,000 kWh。')
   delete study.packReplay
   study.scenario.battery = { ...study.scenario.battery, capacity, minSoc, maxSoc }
-  return study
+  return studyFile(study)
 }
 
 /** Keep the original physical SOC limits across repeated solve → replay round trips. */
@@ -251,5 +283,5 @@ export function makeStudy(plan: Dispatch, pack: Pack, groups: Group[], maxSoc: n
     },
     battery,
   )
-  return study
+  return studyFile(study)
 }

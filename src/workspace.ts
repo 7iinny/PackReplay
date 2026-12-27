@@ -59,6 +59,7 @@ export function canCompare(a: Dispatch, b: Dispatch) {
       parallel,
       intensity,
       carbonPrice,
+      importCaps,
     } = study
     return JSON.stringify([
       battery.capacity,
@@ -72,6 +73,7 @@ export function canCompare(a: Dispatch, b: Dispatch) {
       parallel,
       intensity,
       carbonPrice,
+      importCaps,
     ])
   }
   return a.minSoc === b.minSoc && a.maxSoc === b.maxSoc && comparable(a) === comparable(b)
@@ -169,13 +171,22 @@ function checkGroups(raw: unknown, pack: Pack, plan: Dispatch): Group[] {
     return { capacityAh, initialSoc: Math.min(plan.maxSoc, Math.max(plan.minSoc, initialSoc)) }
   })
 }
+/** Strip custom identifiers and any non-public fields before the handoff. */
+export function feederArchive(work: Work) {
+  const clean = restoreWork(JSON.parse(saveWork(work)))
+  clean.plan.study.jobs.forEach((job, i) => {
+    job.id = 'job-' + (i + 1)
+    job.name = 'Job ' + (i + 1)
+  })
+  return JSON.parse(saveWork(clean)) as unknown
+}
 export function saveWork(work: Work) {
   const input = inputOf(work)
   return (
     JSON.stringify(
       {
         kind: 'PackReplay',
-        version: 1,
+        version: work.plan.study.importCaps ? 2 : 1,
         pack: work.pack,
         plan: work.plan,
         source: work.source,
@@ -194,7 +205,7 @@ export function restoreWork(raw: unknown): Work {
     !('kind' in raw) ||
     raw.kind !== 'PackReplay' ||
     !('version' in raw) ||
-    raw.version !== 1 ||
+    (raw.version !== 1 && raw.version !== 2) ||
     !('input' in raw) ||
     !raw.input ||
     typeof raw.input !== 'object' ||
@@ -202,8 +213,14 @@ export function restoreWork(raw: unknown): Work {
     !('plan' in raw) ||
     !('pack' in raw)
   )
-    throw Error('请使用 PackReplay v1 完整实验 JSON。')
+    throw Error('请使用 PackReplay v1 或 v2 完整实验 JSON。')
   const plan = parseDispatch(raw.plan)
+  if (
+    'importCaps' in raw ||
+    'importCaps' in raw.input ||
+    raw.version !== (plan.study.importCaps ? 2 : 1)
+  )
+    throw Error('回放版本与净购电上限不匹配。含限额时需要 PackReplay v2 完整实验。')
   const pack = parsePack(raw.pack)
   const groups = checkGroups(raw.input.groups, pack, plan)
   const work: Work = {

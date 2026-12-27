@@ -1,6 +1,6 @@
 {
   "name": "packreplay",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Replay a battery dispatch across unequal series groups and return a verified operating window to WattShift.",
   "private": true,
   "type": "module",

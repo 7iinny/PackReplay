@@ -83,5 +83,5 @@ export function report(work: Work, r: ReplayResult, t: T) {
  <p>${t('按小时恒功率和 3.6 V 组参考电压插值，截断本时段后继续执行后续指令。日成本来自原排程，含放电折旧。', 'Hourly constant power and 3.6 V per group. Each clipped hour is followed by the next command. Cost is the scheduled cost including wear.')}</p>
  <h2>${t('逐时电量', 'Hourly flows')} · kWh</h2>
  <div class="scroll"><table><thead><tr>${headings.map((k) => '<th>' + k + '</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>
- <footer>${t('仅供教学模拟。保留完整 JSON 供独立复算，不用于设备控制。', 'Teaching simulation only. Keep the JSON for verification. No equipment control.')}　<a href="${urls.repo}">PackReplay · v1.0</a></footer></body></html>`
+ <footer>${t('仅供教学模拟。保留完整 JSON 供独立复算，不用于设备控制。', 'Teaching simulation only. Keep the JSON for verification. No equipment control.')}　<a href="${urls.repo}">PackReplay · v1.1</a></footer></body></html>`
 }

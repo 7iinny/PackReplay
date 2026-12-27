@@ -1,5 +1,5 @@
 import { parsePack } from './context.ts'
-import { parseResult, parseStudy } from './plan.ts'
+import { parseResult, parseStudy, studyFile } from './plan.ts'
 import { isHosted, listen, openSite, transfer } from './link.ts'
 import type { Incoming, Source, Study } from './types.ts'
 
@@ -37,7 +37,7 @@ export async function sendStudy(study: Study): Promise<void> {
     job.name = 'Job ' + (i + 1)
   })
   try {
-    await transfer('replay', 'wattshift', clean)
+    await transfer('replay', 'wattshift', studyFile(clean))
   } catch (error) {
     throw explain(error)
   }

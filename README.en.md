@@ -23,6 +23,8 @@ The scheduled daily costs, including discharge wear, are 1,171.4435 and 1,177.94
 - [WattShift](https://7iinny.github.io/WattShift/?lang=en) plans flexible jobs and battery dispatch. Use the same rated energy and export the joint plan or full result JSON.
 - **PackReplay** checks common Ah bounds and returns a conservative grid-side ceiling with the original physical limits. Ask WattShift to solve the revised study, then send the new joint plan back for verification.
 
+- [FeederScope](https://7iinny.github.io/FeederScope/?lang=en) accepts **Export experiment → Send to FeederScope** and the replay archive JSON. Each cutoff splits an hour into operation at the original power and an idle remainder. PackReplay 1.1 and WattShift 1.2 preserve all 24 site import ceilings on replanning. Capped inputs, results and archives use v2. Uncapped v1 files remain compatible. Recheck the delivered profile because a cutoff can raise actual imports.
+
 The hosted sites exchange data only on request. Web transfers replace job names and IDs while retaining numeric profiles. Downloaded files retain identifiers. A schedule without a matching pack is labeled as using an inferred topology. [Exchange details](docs/interop.md)
 
 ## Try a controlled experiment

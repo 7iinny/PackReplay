@@ -1,4 +1,4 @@
-"""Check a PackReplay v1 export in DC kWh, using only the Python standard library."""
+"""Check a PackReplay v1 or v2 export in DC kWh using the Python standard library."""
 
 import argparse
 import json
@@ -127,8 +127,17 @@ def solve(data, groups):
 
 
 def check(export):
+    plan = export.get("plan", {})
+    require(isinstance(plan, dict) and isinstance(plan.get("study", {}), dict), "invalid plan")
+    study = plan.get("study", {})
     require(export["kind"] == "PackReplay" and type(export["version"]) is int
-            and export["version"] == 1, "expected PackReplay v1 JSON")
+            and export["version"] == (2 if "importCaps" in study else 1)
+            and "importCaps" not in export and "importCaps" not in plan
+            and "importCaps" not in export["input"], "expected PackReplay v1 or capped v2 JSON")
+    if export["version"] == 2:
+        caps = study["importCaps"]
+        require(isinstance(caps, list) and len(caps) == 24
+                and all(number(x) and 0 <= x <= 1e9 for x in caps), "invalid site import limits")
     data = export["input"]
     validate(data)
     n, lo, hi = data["series"], data["minSoc"], data["maxSoc"]
@@ -151,12 +160,14 @@ def main():
     args = parser.parse_args()
     try:
         raw = sys.stdin.buffer.read() if args.file == "-" else Path(args.file).read_bytes()
-        result = check(json.loads(raw.decode("utf-8-sig")))
+        export = json.loads(raw.decode("utf-8-sig"))
+        require(isinstance(export, dict), "expected a JSON object")
+        result = check(export)
     except (ArithmeticError, LookupError, OSError, TypeError, ValueError) as exc:
         print(f"FAIL {exc}", file=sys.stderr)
         return 1
     window, first, totals = result["window"], result["firstLimit"], result["totals"]
-    print("PASS PackReplay v1 | 24 hourly records | physical, nominal and mean packs")
+    print(f"PASS PackReplay v{export['version']} | 24 hourly records | physical, nominal and mean packs")
     print(f"DC window {window['usableKWh']:.6f} kWh | max SOC {window['recommendedMaxSoc']:.2%}")
     if first:
         hours, seconds = divmod(round(first["minute"] * 60), 3600)

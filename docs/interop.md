@@ -35,7 +35,8 @@
 ## 文件约定
 
 - **电池包 CSV** 使用 UTF-8，允许 BOM，最大 1 MiB。按实验室原表头读取 101 个进度点，核对充放电方向、串并联数、电流、SOC、端电压、功率、积分电量与参考容量。串联组数为 1–400，并联数为 1–2000。单组额定 Ah 为 `reference_kwh × 1000 ÷ (3.6 × series)`。实验室的直流往返效率只作参考。实际回放采用计划中的交流往返效率，不重复计入直流损耗。
-- **联合结果 JSON** 最大 8 MiB。需要 WattShift v1 的 `study`、`solution.plans.joint.starts`、`cost` 和 `simulation.rows`。每行的 `hour` 从 0 到 23 顺序排列，`charge` 和 `discharge` 为非负交流侧 kW，每段一小时。校验会检查任务约束、功率、日初和日末库存以及据此复算的总成本。仅含输入的 `WattShift-study.json` 和逐时账本 CSV 缺少组合信息。
+- **联合结果 JSON** 最大 8 MiB。需要 WattShift 的 `study`、`solution.plans.joint.starts`、`cost` 和 `simulation.rows`。每行的 `hour` 从 0 到 23 顺序排列，`charge` 和 `discharge` 为非负交流侧 kW，每段一小时。校验会检查任务约束、功率、日初和日末库存以及据此复算的总成本。仅含输入的 `WattShift-study.json` 和逐时账本 CSV 缺少组合信息。
+- **净购电上限** 保存在 `study.importCaps`，按 0 到 23 点排列，每个数为相应小时园区表计的 kW 上限。装有上限的完整结果和存档用 v2，未设上限时用 v1。重排时保留全部 24 项，需使用 PackReplay 1.1 与 WattShift 1.2 或更高版本。若电池放电提前停止，实际购电可能超限，请在 FeederScope 中复核。
 - **重排输入** 是 WattShift 原生 study。保留原始逐时输入、任务窗口与锁定时刻、并发上限、目标、碳参数、容量、交流功率、效率和折旧。常规修正只收紧 `scenario.battery.maxSoc`。界面及命令行取建议上限与当前上限中的较小值。
 - **原始组参数** 放在可选的 `study.packReplay` 中，保留 `version: 1`、`pack`、`groups`、`minSoc` 和 `maxSoc`。每个串联组的 `capacityAh` 已含并联贡献，`initialSoc` 为 0–1 小数。重排时此字段只供回传。若旧版 WattShift 丢弃了它，请换用支持该字段的版本，再从原始计划重排。
 - **实验存档** 选 **导出实验 → 完整回放 JSON**。再次载入会校验输入与调度记录并重算回放。自定义任务名和编号会保留在下载的文件中，分享前请检查内容。

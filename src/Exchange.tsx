@@ -33,6 +33,7 @@ import {
   workForPlan,
   parseFile,
   saveWork,
+  feederArchive,
   groupsCSV,
   ledgerCSV,
   type ImportItem,
@@ -41,6 +42,7 @@ import {
 import { download, gid, message, pct, short, urls, type T } from './base.ts'
 import { Dialog, GroupPick, Range, Seg } from './ui.tsx'
 import { report } from './report.ts'
+import { transfer } from './bridge/link.ts'
 type Base = { t: T; work: Work; close: () => void }
 type Modal = Pick<Base, 't' | 'close'>
 
@@ -200,6 +202,14 @@ function TransferButtons({ study, t }: { study: Study; t: T }) {
   }
   return (
     <>
+      {study.importCaps && (
+        <p className="warning-note">
+          {t(
+            '将保留 24 个园区净购电上限，请使用 WattShift 1.2 或以上版本。',
+            'All 24 site import limits travel with this study. Use WattShift 1.2 or later.',
+          )}
+        </p>
+      )}
       <div className="dlg-end">
         <button
           className="secondary"
@@ -402,6 +412,14 @@ export function PreviewDialog({
             {pct(next.plan.study.scenario.battery.maxSoc)}
           </span>
         </div>
+        {next.plan.study.importCaps && (
+          <p className="warning-note">
+            {t(
+              '原计划采用园区净购电上限。若发生截断，实际购电可能超限，请在 FeederScope 中复核。',
+              'The plan includes site import ceilings. A cutoff may violate them. Check the delivered profile in FeederScope.',
+            )}
+          </p>
+        )}
         <p>
           {item.kind === 'pack'
             ? t(
@@ -469,6 +487,17 @@ export function PreviewDialog({
 }
 
 export function ExportDialog({ work, t, close, result }: Base & { result: ReplayResult }) {
+  const [state, set] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  async function send() {
+    if (state === 'sending') return
+    set('sending')
+    try {
+      await transfer('replay', 'scope', feederArchive(work))
+      set('sent')
+    } catch {
+      set('failed')
+    }
+  }
   return (
     <Dialog title={t('导出实验', 'Export experiment')} close={close} t={t}>
       <div className="list">
@@ -512,7 +541,33 @@ export function ExportDialog({ work, t, close, result }: Base & { result: Replay
           click={() => download('PackReplay-groups.csv', groupsCSV(work.groups))}
           right={<Download />}
         />
+        {canConnect() && (
+          <ListButton
+            icon={<Workflow />}
+            label={
+              state === 'sending'
+                ? t('连接中…', 'Connecting…')
+                : t('发送到 FeederScope', 'Send to FeederScope')
+            }
+            description={t(
+              '发送实际充放电和截断时间，替换任务名与编号。',
+              'Share delivered power and cutoff times with anonymous job labels.',
+            )}
+            click={send}
+            right={<ArrowUpRight />}
+          />
+        )}
       </div>
+      {(state === 'sent' || state === 'failed') && (
+        <p className="note" role="status">
+          {state === 'sent'
+            ? t('已送到 FeederScope，请确认预览。', 'Review the data in FeederScope.')
+            : t(
+                '发送失败，请下载完整回放 JSON 后导入 FeederScope。',
+                'Transfer failed. Import the replay archive JSON in FeederScope.',
+              )}
+        </p>
+      )}
       <p className="fine">
         {t(
           '完整文件可能含有自定义任务名。分享前请先核对。',

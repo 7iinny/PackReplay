@@ -523,7 +523,7 @@ function App() {
           )}
         </span>
         <div>
-          <span>PackReplay v1.0</span>
+          <span>PackReplay v1.1</span>
           <a href={urls.repo + '/blob/main/docs/model.md'} rel="noreferrer" target="_blank">
             {t('模型说明', 'Model')}
           </a>

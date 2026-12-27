@@ -16,7 +16,7 @@ node scripts/replay.mjs --demo studio --replanned | python examples/check_replay
 | ----------------- | ------------------------------------------------------------------------------------ |
 | `--demo 名称`     | 选内置算例 `studio`、`campus` 或 `cluster`。省略输入时使用 studio                    |
 | `--replanned`     | 选用已由 WattShift 求出的内置重排计划，仅用于内置算例                                |
-| `--input 文件`    | 重读 PackReplay v1 实验存档，核对输入与原计划，再重新计算全部输出                    |
+| `--input 文件`    | 重读 PackReplay v1 或含净购电上限的 v2 实验存档，核对输入与原计划，再重新计算输出    |
 | `--plan 文件`     | 读取 WattShift 完整结果中的联合计划                                                  |
 | `--pack 文件`     | 配合 `--plan` 指定 EnergyStorageLab 电池包 CSV。计划已附带 `packReplay` 信息时可省略 |
 | `--groups 文件`   | 可用于任一输入模式，覆盖各组容量与初始 SOC                                           |

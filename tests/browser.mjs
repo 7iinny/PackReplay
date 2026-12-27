@@ -136,10 +136,17 @@ try {
   await btn('返回全天').click()
   await btn('SOC').click()
   await link('逐时账本').click()
+  // The hash change can arrive after click() returns. count() alone never waits.
+  await page.getByRole('heading', { level: 1, name: '逐时账本', exact: true }).waitFor()
   const table = main.locator('tbody tr')
   assert.equal(await table.count(), 24)
   await btn(/^仅受限时段/).click()
-  assert.ok((await table.count()) >= 2)
+  await main.getByRole('button', { name: /^仅受限时段/, pressed: true }).waitFor()
+  assert.deepEqual(await table.locator('td:first-child button').allTextContents(), [
+    '01:00',
+    '17:00',
+    '18:00',
+  ])
   await table.first().getByRole('button').last().click()
   assert.equal(await playhead.getAttribute('aria-valuetext'), '01:10:39')
   console.log('PASS playback, power/SOC zoom, exact event navigation and hourly filtering')

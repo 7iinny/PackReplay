@@ -1,0 +1,2441 @@
+{
+  "kind": "PackReplay",
+  "version": 1,
+  "pack": {
+    "series": 100,
+    "parallel": 100,
+    "capacityKWh": 108,
+    "capacityAh": 300,
+    "roundTripEfficiency": 0.92
+  },
+  "plan": {
+    "study": {
+      "scenario": {
+        "battery": {
+          "capacity": 108,
+          "power": 80,
+          "efficiency": 0.9,
+          "wear": 0.12,
+          "minSoc": 0.1,
+          "maxSoc": 0.9
+        },
+        "hours": [
+          {
+            "load": 36,
+            "pv": 0,
+            "price": 0.33
+          },
+          {
+            "load": 32,
+            "pv": 0,
+            "price": 0.33
+          },
+          {
+            "load": 30,
+            "pv": 0,
+            "price": 0.33
+          },
+          {
+            "load": 30,
+            "pv": 0,
+            "price": 0.33
+          },
+          {
+            "load": 33,
+            "pv": 0,
+            "price": 0.33
+          },
+          {
+            "load": 38,
+            "pv": 0,
+            "price": 0.33
+          },
+          {
+            "load": 55,
+            "pv": 5,
+            "price": 0.33
+          },
+          {
+            "load": 88,
+            "pv": 26,
+            "price": 0.33
+          },
+          {
+            "load": 115,
+            "pv": 59,
+            "price": 0.72
+          },
+          {
+            "load": 128,
+            "pv": 107,
+            "price": 0.72
+          },
+          {
+            "load": 132,
+            "pv": 139,
+            "price": 1.16
+          },
+          {
+            "load": 127,
+            "pv": 167,
+            "price": 1.16
+          },
+          {
+            "load": 102,
+            "pv": 184,
+            "price": 0.72
+          },
+          {
+            "load": 104,
+            "pv": 176,
+            "price": 0.72
+          },
+          {
+            "load": 121,
+            "pv": 149,
+            "price": 0.72
+          },
+          {
+            "load": 138,
+            "pv": 106,
+            "price": 0.72
+          },
+          {
+            "load": 144,
+            "pv": 64,
+            "price": 0.72
+          },
+          {
+            "load": 162,
+            "pv": 27,
+            "price": 1.28
+          },
+          {
+            "load": 155,
+            "pv": 5,
+            "price": 1.28
+          },
+          {
+            "load": 135,
+            "pv": 0,
+            "price": 1.28
+          },
+          {
+            "load": 111,
+            "pv": 0,
+            "price": 1.28
+          },
+          {
+            "load": 82,
+            "pv": 0,
+            "price": 0.72
+          },
+          {
+            "load": 59,
+            "pv": 0,
+            "price": 0.72
+          },
+          {
+            "load": 44,
+            "pv": 0,
+            "price": 0.33
+          }
+        ]
+      },
+      "intensity": [
+        0.78,
+        0.77,
+        0.75,
+        0.74,
+        0.73,
+        0.68,
+        0.61,
+        0.54,
+        0.49,
+        0.4,
+        0.32,
+        0.27,
+        0.23,
+        0.22,
+        0.25,
+        0.34,
+        0.41,
+        0.5,
+        0.62,
+        0.65,
+        0.61,
+        0.56,
+        0.62,
+        0.74
+      ],
+      "parallel": 2,
+      "objective": "cost",
+      "carbonPrice": 260,
+      "jobs": [
+        {
+          "id": "train",
+          "name": "光伏预测训练",
+          "earliest": 2,
+          "deadline": 15,
+          "duration": 4,
+          "power": 45
+        },
+        {
+          "id": "render",
+          "name": "三维渲染",
+          "earliest": 8,
+          "deadline": 21,
+          "duration": 5,
+          "power": 65
+        },
+        {
+          "id": "flow",
+          "name": "电池热仿真",
+          "earliest": 13,
+          "deadline": 24,
+          "duration": 3,
+          "power": 38
+        }
+      ]
+    },
+    "hours": [
+      {
+        "hour": 0,
+        "charge": 80,
+        "discharge": 0
+      },
+      {
+        "hour": 1,
+        "charge": 11.07359661284933,
+        "discharge": 0
+      },
+      {
+        "hour": 2,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 3,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 4,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 5,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 6,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 7,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 8,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 9,
+        "charge": 0,
+        "discharge": 6.299999999999997
+      },
+      {
+        "hour": 10,
+        "charge": 7,
+        "discharge": 0
+      },
+      {
+        "hour": 11,
+        "charge": 0,
+        "discharge": 25
+      },
+      {
+        "hour": 12,
+        "charge": 20.777777777777775,
+        "discharge": 0
+      },
+      {
+        "hour": 13,
+        "charge": 7,
+        "discharge": 0
+      },
+      {
+        "hour": 14,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 15,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 16,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 17,
+        "charge": 0,
+        "discharge": 80
+      },
+      {
+        "hour": 18,
+        "charge": 0,
+        "discharge": 1.9662369515643974
+      },
+      {
+        "hour": 19,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 20,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 21,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 22,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 23,
+        "charge": 0,
+        "discharge": 0
+      }
+    ],
+    "starts": [
+      2,
+      11,
+      21
+    ],
+    "cost": 1171.4434520184254,
+    "minSoc": 0.1,
+    "maxSoc": 0.9
+  },
+  "source": "sample",
+  "input": {
+    "series": 100,
+    "parallel": 100,
+    "capacityKWh": 108,
+    "efficiency": 0.9,
+    "minSoc": 0.1,
+    "maxSoc": 0.9,
+    "groups": [
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 270,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      },
+      {
+        "capacityAh": 300,
+        "initialSoc": 0.1
+      }
+    ],
+    "hours": [
+      {
+        "hour": 0,
+        "charge": 80,
+        "discharge": 0
+      },
+      {
+        "hour": 1,
+        "charge": 11.07359661284933,
+        "discharge": 0
+      },
+      {
+        "hour": 2,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 3,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 4,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 5,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 6,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 7,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 8,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 9,
+        "charge": 0,
+        "discharge": 6.299999999999997
+      },
+      {
+        "hour": 10,
+        "charge": 7,
+        "discharge": 0
+      },
+      {
+        "hour": 11,
+        "charge": 0,
+        "discharge": 25
+      },
+      {
+        "hour": 12,
+        "charge": 20.777777777777775,
+        "discharge": 0
+      },
+      {
+        "hour": 13,
+        "charge": 7,
+        "discharge": 0
+      },
+      {
+        "hour": 14,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 15,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 16,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 17,
+        "charge": 0,
+        "discharge": 80
+      },
+      {
+        "hour": 18,
+        "charge": 0,
+        "discharge": 1.9662369515643974
+      },
+      {
+        "hour": 19,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 20,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 21,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 22,
+        "charge": 0,
+        "discharge": 0
+      },
+      {
+        "hour": 23,
+        "charge": 0,
+        "discharge": 0
+      }
+    ]
+  },
+  "result": {
+    "hours": [
+      {
+        "hour": 0,
+        "charge": 80,
+        "discharge": 0,
+        "actualCharge": 80,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 210.81851067789196,
+        "actualAh": 210.81851067789196,
+        "plannedSoc": 0.8027283689263065,
+        "actualSoc": 0.8027283689263065,
+        "minGroupSoc": 0.8027283689263065,
+        "maxGroupSoc": 0.8808092988070072,
+        "lossKWh": 4.105336155958899,
+        "limit": null
+      },
+      {
+        "hour": 1,
+        "charge": 11.07359661284933,
+        "discharge": 0,
+        "actualCharge": 1.9662369515643887,
+        "actualDischarge": 0,
+        "missedCharge": 9.107359661284942,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0.10090079560549613,
+        "limit": {
+          "hour": 1,
+          "minute": 70.65364950687936,
+          "direction": "charge",
+          "group": 16,
+          "groups": [
+            16
+          ],
+          "soc": 0.9
+        }
+      },
+      {
+        "hour": 2,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 3,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 4,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 5,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 6,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 7,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 8,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 9,
+        "charge": 0,
+        "discharge": 6.299999999999997,
+        "actualCharge": 0,
+        "actualDischarge": 6.299999999999997,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 221.55338031568448,
+        "actualAh": 197.55338031568445,
+        "plannedSoc": 0.8385112677189482,
+        "actualSoc": 0.7585112677189482,
+        "minGroupSoc": 0.7585112677189482,
+        "maxGroupSoc": 0.8316791863543869,
+        "lossKWh": 0.34078308635359683,
+        "limit": null
+      },
+      {
+        "hour": 10,
+        "charge": 7,
+        "discharge": 0,
+        "actualCharge": 7,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 216,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.82,
+        "minGroupSoc": 0.82,
+        "maxGroupSoc": 0.9,
+        "lossKWh": 0.3592169136464036,
+        "limit": null
+      },
+      {
+        "hour": 11,
+        "charge": 0,
+        "discharge": 25,
+        "actualCharge": 0,
+        "actualDischarge": 25,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 166.7991282368431,
+        "actualAh": 142.79912823684305,
+        "plannedSoc": 0.6559970941228104,
+        "actualSoc": 0.5759970941228102,
+        "minGroupSoc": 0.5759970941228102,
+        "maxGroupSoc": 0.6288856601364557,
+        "lossKWh": 1.352313834736496,
+        "limit": null
+      },
+      {
+        "hour": 12,
+        "charge": 20.777777777777775,
+        "discharge": 0,
+        "actualCharge": 20.777777777777775,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 221.55338031568448,
+        "actualAh": 197.55338031568442,
+        "plannedSoc": 0.8385112677189482,
+        "actualSoc": 0.7585112677189481,
+        "minGroupSoc": 0.7585112677189481,
+        "maxGroupSoc": 0.8316791863543868,
+        "lossKWh": 1.0662470293948805,
+        "limit": null
+      },
+      {
+        "hour": 13,
+        "charge": 7,
+        "discharge": 0,
+        "actualCharge": 7,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 215.99999999999997,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.8199999999999998,
+        "minGroupSoc": 0.8199999999999998,
+        "maxGroupSoc": 0.8999999999999999,
+        "lossKWh": 0.3592169136464036,
+        "limit": null
+      },
+      {
+        "hour": 14,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 215.99999999999997,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.8199999999999998,
+        "minGroupSoc": 0.8199999999999998,
+        "maxGroupSoc": 0.8999999999999999,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 15,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 215.99999999999997,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.8199999999999998,
+        "minGroupSoc": 0.8199999999999998,
+        "maxGroupSoc": 0.8999999999999999,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 16,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 240.00000000000003,
+        "actualAh": 215.99999999999997,
+        "plannedSoc": 0.9,
+        "actualSoc": 0.8199999999999998,
+        "minGroupSoc": 0.8199999999999998,
+        "maxGroupSoc": 0.8999999999999999,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 17,
+        "charge": 0,
+        "discharge": 80,
+        "actualCharge": 0,
+        "actualDischarge": 73.76961325640795,
+        "missedCharge": 0,
+        "missedDischarge": 6.2303867435920495,
+        "plannedAh": 5.757210357897861,
+        "actualAh": 0,
+        "plannedSoc": 0.11919070119299288,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 3.9903867435920515,
+        "limit": {
+          "hour": 17,
+          "minute": 1075.327209942306,
+          "direction": "discharge",
+          "group": 0,
+          "groups": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "soc": 0.1
+        }
+      },
+      {
+        "hour": 18,
+        "charge": 0,
+        "discharge": 1.9662369515643974,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 1.9662369515643974,
+        "plannedAh": 1.865174681370263e-14,
+        "actualAh": 0,
+        "plannedSoc": 0.10000000000000006,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 0,
+        "limit": {
+          "hour": 18,
+          "minute": 1080,
+          "direction": "discharge",
+          "group": 0,
+          "groups": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99
+          ],
+          "soc": 0.1
+        }
+      },
+      {
+        "hour": 19,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 1.865174681370263e-14,
+        "actualAh": 0,
+        "plannedSoc": 0.10000000000000006,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 20,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 1.865174681370263e-14,
+        "actualAh": 0,
+        "plannedSoc": 0.10000000000000006,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 21,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 1.865174681370263e-14,
+        "actualAh": 0,
+        "plannedSoc": 0.10000000000000006,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 22,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 1.865174681370263e-14,
+        "actualAh": 0,
+        "plannedSoc": 0.10000000000000006,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 0,
+        "limit": null
+      },
+      {
+        "hour": 23,
+        "charge": 0,
+        "discharge": 0,
+        "actualCharge": 0,
+        "actualDischarge": 0,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "plannedAh": 1.865174681370263e-14,
+        "actualAh": 0,
+        "plannedSoc": 0.10000000000000006,
+        "actualSoc": 0.1,
+        "minGroupSoc": 0.1,
+        "maxGroupSoc": 0.1,
+        "lossKWh": 0,
+        "limit": null
+      }
+    ],
+    "window": {
+      "voltageV": 360,
+      "nominalAh": 300,
+      "lowerAh": 0,
+      "upperAh": 216,
+      "lowerGroups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "upperGroups": [
+        16
+      ],
+      "lowerSoc": 0.1,
+      "upperSoc": 0.82,
+      "usableKWh": 77.75999999999999,
+      "nominalUsableKWh": 86.4,
+      "deratingKWh": 8.640000000000015,
+      "recommendedMaxSoc": 0.82
+    },
+    "limits": [
+      {
+        "hour": 1,
+        "minute": 70.65364950687936,
+        "direction": "charge",
+        "group": 16,
+        "groups": [
+          16
+        ],
+        "soc": 0.9
+      },
+      {
+        "hour": 17,
+        "minute": 1075.327209942306,
+        "direction": "discharge",
+        "group": 0,
+        "groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "soc": 0.1
+      },
+      {
+        "hour": 18,
+        "minute": 1080,
+        "direction": "discharge",
+        "group": 0,
+        "groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "soc": 0.1
+      }
+    ],
+    "firstLimit": {
+      "hour": 1,
+      "minute": 70.65364950687936,
+      "direction": "charge",
+      "group": 16,
+      "groups": [
+        16
+      ],
+      "soc": 0.9
+    },
+    "totals": {
+      "charge": 125.8513743906271,
+      "discharge": 113.2662369515644,
+      "actualCharge": 116.74401472934215,
+      "actualDischarge": 105.06961325640795,
+      "missedCharge": 9.107359661284942,
+      "missedDischarge": 8.196623695156447,
+      "lossKWh": 11.674401472934228,
+      "plannedDeltaKWh": 0,
+      "actualDeltaKWh": 0,
+      "endDeviationKWh": 0
+    },
+    "nominal": {
+      "window": {
+        "voltageV": 360,
+        "nominalAh": 300,
+        "lowerAh": 0,
+        "upperAh": 240,
+        "lowerGroups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "upperGroups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "lowerSoc": 0.1,
+        "upperSoc": 0.9,
+        "usableKWh": 86.39999999999999,
+        "nominalUsableKWh": 86.4,
+        "deratingKWh": 0,
+        "recommendedMaxSoc": 0.9
+      },
+      "totals": {
+        "charge": 125.8513743906271,
+        "discharge": 113.2662369515644,
+        "actualCharge": 125.8513743906271,
+        "actualDischarge": 113.2662369515644,
+        "missedCharge": 0,
+        "missedDischarge": 0,
+        "lossKWh": 12.585137439062722,
+        "plannedDeltaKWh": 0,
+        "actualDeltaKWh": 0,
+        "endDeviationKWh": 0
+      },
+      "firstLimit": null
+    },
+    "mean": {
+      "window": {
+        "voltageV": 360,
+        "nominalAh": 300,
+        "lowerAh": 0,
+        "upperAh": 239.76,
+        "lowerGroups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "upperGroups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "lowerSoc": 0.1,
+        "upperSoc": 0.8992,
+        "usableKWh": 86.3136,
+        "nominalUsableKWh": 86.4,
+        "deratingKWh": 0.0864000000000118,
+        "recommendedMaxSoc": 0.89
+      },
+      "totals": {
+        "charge": 125.8513743906271,
+        "discharge": 113.2662369515644,
+        "actualCharge": 125.76030079401424,
+        "actualDischarge": 113.18427071461281,
+        "missedCharge": 0.09107359661286196,
+        "missedDischarge": 0.08196623695158056,
+        "lossKWh": 12.576030079401434,
+        "plannedDeltaKWh": 0,
+        "actualDeltaKWh": 0,
+        "endDeviationKWh": 0
+      },
+      "firstLimit": {
+        "hour": 1,
+        "minute": 119.50653649506873,
+        "direction": "charge",
+        "group": 0,
+        "groups": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99
+        ],
+        "soc": 0.9
+      }
+    }
+  }
+}
